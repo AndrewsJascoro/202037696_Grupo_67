@@ -1,108 +1,78 @@
-# ==================================================
-# ESCENARIO 1 - SENSOR BME680
-# CONSULTA AUTOMATICA DE REGISTROS SIMULADOS
-# ==================================================
+"""Módulo Tarea 3 - Escenario 1: Consulta Automática de Registros BME680."""
 
 import random
 
-# 1. Diccionario anidado
-
-mapa_bme680 = {
+MAPA_BME680: dict[str, dict[str, object]] = {
     "0x60": {
         "status": True,
         "calib_val": 12,
-        "limit": 100
+        "limit": 100,
     },
     "0x61": {
         "status": True,
         "calib_val": 55,
-        "limit": 200
+        "limit": 200,
     },
     "0x62": {
         "status": False,
         "calib_val": 88,
-        "limit": 90
-    }
+        "limit": 90,
+    },
 }
 
-# 2. Nombres logicos definidos por el escenario
-
-nombres_registros = {
+NOMBRES_REGISTROS: dict[str, str] = {
     "filtro": "0x60",
     "configuracion de filtro": "0x60",
     "gas": "0x61",
     "control de gas": "0x61",
     "humedad": "0x62",
-    "datos de humedad": "0x62"
+    "datos de humedad": "0x62",
 }
 
-# 3. Control de consultas
-
 MAX_CONSULTAS = 5
-contador = 0
 
-# Opciones disponibles para consultas automaticas
 
-opciones = list(mapa_bme680.keys())
-opciones += list(nombres_registros.keys())
+def ejecutar_tarea_3_bme680() -> None:
+    """Ejecuta consultas automáticas y seguras sobre MAPA_BME680."""
+    opciones = list(MAPA_BME680.keys()) + list(NOMBRES_REGISTROS.keys())
+    contador = 0
 
-print("=" * 48)
-print(" SISTEMA DE CONSULTA AUTOMATICA BME680")
-print("=" * 48)
+    print("=" * 48)
+    print(" SISTEMA DE CONSULTA AUTOMATICA BME680")
+    print("=" * 48)
 
-print("\nRegistros disponibles:")
-print("0x60 - Configuracion de filtro")
-print("0x61 - Control de gas")
-print("0x62 - Datos de humedad")
+    while contador < MAX_CONSULTAS:
+        print("\n" + "-" * 48)
+        print(f"Consulta {contador + 1} de {MAX_CONSULTAS}")
+        entrada = random.choice(opciones)
+        print(f"Entrada automatica: {entrada}")
+        contador += 1
 
-# 4. Ciclo de busqueda automatizado
+        direccion = NOMBRES_REGISTROS.get(entrada, entrada)
+        if direccion.startswith("0x"):
+            direccion = "0x" + direccion[2:].upper()
 
-while contador < MAX_CONSULTAS:
+        registro = MAPA_BME680.get(direccion)
+        if registro is None:
+            print("\nRegistro no encontrado.")
+            continue
 
-    print("\n" + "-" * 48)
-    print(f"Consulta {contador + 1} de {MAX_CONSULTAS}")
+        estado = registro.get("status", "No definido")
+        calibracion = registro.get("calib_val", "No definido")
+        limite = registro.get("limit", "No definido")
 
-    # Seleccion aleatoria de registros
-    entrada = random.choice(opciones)
+        print("\nREGISTRO ENCONTRADO")
+        print("=" * 40)
+        print(f"Direccion    : {direccion}")
+        print(f"Estado       : {estado}")
+        print(f"Calibracion  : {calibracion}")
+        print(f"Limite       : {limite}")
+        print("=" * 40)
+    else:
+        print("\nSe alcanzo el limite de consultas.")
 
-    print(f"Entrada automatica: {entrada}")
+    print("\nPrograma finalizado correctamente.")
 
-    contador += 1
 
-    # 5. Resolver nombre o direccion
-
-    direccion = nombres_registros.get(entrada, entrada)
-
-    # Normalizar direcciones hexadecimales
-
-    if direccion.startswith("0x"):
-        direccion = direccion.upper().replace("0X", "0x")
-
-    # 6. Busqueda segura con .get()
-
-    registro = mapa_bme680.get(direccion)
-
-    if registro is None:
-        print("\nRegistro no encontrado.")
-        continue
-
-    # 7. Recuperar parametros con .get()
-
-    estado = registro.get("status", "No definido")
-    calibracion = registro.get("calib_val", "No definido")
-    limite = registro.get("limit", "No definido")
-
-    # 8. Mostrar resultados
-
-    print("\nREGISTRO ENCONTRADO")
-    print("=" * 40)
-    print(f"Direccion    : {direccion}")
-    print(f"Estado       : {estado}")
-    print(f"Calibracion  : {calibracion}")
-    print(f"Limite       : {limite}")
-    print("=" * 40)
-
-else:
-    print("\nSe alcanzo el limite de consultas.")
-
-print("\nPrograma finalizado correctamente.")
+if __name__ == "__main__":
+    ejecutar_tarea_3_bme680()

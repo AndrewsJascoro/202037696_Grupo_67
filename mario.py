@@ -1,30 +1,19 @@
-"""Módulo de integración de las actividades de Mario Quiñones."""
+"""Módulo integrador de las actividades de Mario Quiñones."""
 
-import runpy
-from pathlib import Path
-
-
-RUTA_BASE = Path(__file__).resolve().parent
+import mario_tarea_2
+import mario_tarea_3
 
 
 def ejecutar_tarea_2() -> None:
-    """Ejecuta la actividad correspondiente a la tarea 2."""
+    """Ejecuta la actividad correspondiente a la Tarea 2."""
     print("\n--- Mario Quiñones | Tarea 2 ---")
-
-    runpy.run_path(
-        str(RUTA_BASE / "mario_tarea_2.py"),
-        run_name="__main__"
-    )
+    mario_tarea_2.ejecutar_tarea_2_destiladora()
 
 
 def ejecutar_tarea_3() -> None:
-    """Ejecuta la actividad correspondiente a la tarea 3."""
+    """Ejecuta la actividad correspondiente a la Tarea 3."""
     print("\n--- Mario Quiñones | Tarea 3 ---")
-
-    runpy.run_path(
-        str(RUTA_BASE / "mario_tarea_3.py"),
-        run_name="__main__"
-    )
+    mario_tarea_3.ejecutar_tarea_3_bme680()
 
 
 def ejecutar_actividades() -> None:
