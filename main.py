@@ -11,8 +11,8 @@ MODULOS = {
         javier_silva.ejecutar_tarea_4_frecuencia,
     ],
     "Mario Quiñones": [
-        mario.ejecutar_tarea_2,
-        mario.ejecutar_tarea_3,
+        mario_tarea_2.ejecutar_tarea_2,
+        mario_tarea_3.ejecutar_tarea_3,
     ],
 }
 
