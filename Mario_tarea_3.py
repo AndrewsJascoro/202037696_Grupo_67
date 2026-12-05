@@ -1,9 +1,11 @@
 # ==================================================
 # ESCENARIO 1 - SENSOR BME680
-# CONSULTA DINAMICA DE REGISTROS SIMULADOS
+# CONSULTA AUTOMATICA DE REGISTROS SIMULADOS
 # ==================================================
 
-# 1. Diccionario anidado corregido
+import random
+
+# 1. Diccionario anidado
 
 mapa_bme680 = {
     "0x60": {
@@ -39,8 +41,13 @@ nombres_registros = {
 MAX_CONSULTAS = 5
 contador = 0
 
+# Opciones disponibles para consultas automaticas
+
+opciones = list(mapa_bme680.keys())
+opciones += list(nombres_registros.keys())
+
 print("=" * 48)
-print(" SISTEMA DE CONSULTA DE REGISTROS BME680")
+print(" SISTEMA DE CONSULTA AUTOMATICA BME680")
 print("=" * 48)
 
 print("\nRegistros disponibles:")
@@ -48,50 +55,45 @@ print("0x60 - Configuracion de filtro")
 print("0x61 - Control de gas")
 print("0x62 - Datos de humedad")
 
-print("\nEscriba 'salir' para finalizar.")
-
-# 4. Ciclo de busqueda controlado
+# 4. Ciclo de busqueda automatizado
 
 while contador < MAX_CONSULTAS:
 
     print("\n" + "-" * 48)
     print(f"Consulta {contador + 1} de {MAX_CONSULTAS}")
 
-    entrada = input(
-        "Ingrese direccion hexadecimal o nombre: "
-    ).strip().lower()
+    # Seleccion aleatoria de registros
+    entrada = random.choice(opciones)
 
-    if entrada == "salir":
-        print("\nConsulta finalizada por el usuario.")
-        break
+    print(f"Entrada automatica: {entrada}")
 
     contador += 1
 
     # 5. Resolver nombre o direccion
-    direccion = nombres_registros.get(
-        entrada, entrada
-    )
+
+    direccion = nombres_registros.get(entrada, entrada)
 
     # Normalizar direcciones hexadecimales
+
     if direccion.startswith("0x"):
         direccion = direccion.upper().replace("0X", "0x")
 
     # 6. Busqueda segura con .get()
+
     registro = mapa_bme680.get(direccion)
 
     if registro is None:
         print("\nRegistro no encontrado.")
-        print("Verifique la direccion o el nombre.")
         continue
 
     # 7. Recuperar parametros con .get()
+
     estado = registro.get("status", "No definido")
-    calibracion = registro.get(
-        "calib_val", "No definido"
-    )
+    calibracion = registro.get("calib_val", "No definido")
     limite = registro.get("limit", "No definido")
 
     # 8. Mostrar resultados
+
     print("\nREGISTRO ENCONTRADO")
     print("=" * 40)
     print(f"Direccion    : {direccion}")
