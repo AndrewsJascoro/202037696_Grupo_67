@@ -13,8 +13,8 @@ MODULOS = [
 ]
 
 ARCHIVOS_MARIO = [
-    "mario_tarea2.py",
-    "mario_tarea3.py",
+    "mario_tarea_2.py",
+    "mario_tarea_3.py",
 ]
 
 
@@ -25,7 +25,7 @@ def ejecutar_programa_integrado() -> None:
     print("INICIO DEL SISTEMA INTEGRADO | 202037696_Grupo_67")
     print("=" * 60)
 
-    # Ejecución de las actividades de Javier
+    # Actividades de Javier Silva
     print("\n=== ACTIVIDADES DE JAVIER SILVA ===")
 
     for modulo in MODULOS:
@@ -35,7 +35,7 @@ def ejecutar_programa_integrado() -> None:
         if hasattr(modulo, "ejecutar_tarea_4_frecuencia"):
             modulo.ejecutar_tarea_4_frecuencia()
 
-    # Ejecución de las actividades de Mario
+    # Actividades de Mario Quiñones
     print("\n=== ACTIVIDADES DE MARIO QUIÑONES ===")
 
     for archivo in ARCHIVOS_MARIO:
@@ -50,11 +50,15 @@ def ejecutar_programa_integrado() -> None:
                 str(ruta_archivo),
                 run_name="__main__"
             )
+            print(f"\nEJECUCIÓN EXITOSA: {archivo}")
+
         else:
-            print(f"ERROR: No se encontró el archivo {archivo}")
+            raise FileNotFoundError(
+                f"No se encontró el archivo {archivo}"
+            )
 
     print("\n" + "=" * 60)
-    print("=== EJECUCIÓN DEL SISTEMA FINALIZADA ===")
+    print("EJECUCIÓN DEL SISTEMA FINALIZADA CORRECTAMENTE")
     print("=" * 60)
 
 
