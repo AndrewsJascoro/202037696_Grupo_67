@@ -1,6 +1,7 @@
 """Archivo principal de integración del repositorio 202037696_Grupo_67."""
 
 import javier_silva
+import luis_gomez
 import mario
 
 
@@ -13,6 +14,10 @@ MODULOS = {
     "Mario Quiñones": [
         mario.ejecutar_tarea_2,
         mario.ejecutar_tarea_3,
+    ],
+    "Luis Carlos Gómez": [
+        luis_gomez.ejecutar_tarea_2,
+        luis_gomez.ejecutar_tarea_3,
     ],
 }
 
